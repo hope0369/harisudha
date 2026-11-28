@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9ygvl0t/hrmj8pANdPonUOgPUVAX4rKm6NDZbeO1Jww='; style-src 'sha256-5MtqnHPHN7aER6f62UtAhf1vvs3eL5AAq83tIr7G/bo='; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mzhi1VaOoCPt0wIINJs6o6xWf0dEvjlLjwYKHYj/wpk='; style-src 'sha256-5MtqnHPHN7aER6f62UtAhf1vvs3eL5AAq83tIr7G/bo='; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FFF8F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#170E0A" media="(prefers-color-scheme: dark)">
@@ -375,10 +375,6 @@ mark.hl{cursor:pointer}
 <main class="shell" id="view" tabindex="-1"><noscript><p>This page needs JavaScript turned on to show the book.</p></noscript></main>
 
 
-<footer class="shell" lang="en">
-  <p>Inspired by HariPrabodham</p>
-</footer>
-
 
 <dialog class="sheet" id="settings" lang="en" aria-labelledby="set-title">
   <div class="sheet-in">
@@ -424,7 +420,7 @@ mark.hl{cursor:pointer}
 (function(){
 "use strict";
 const $ = id => document.getElementById(id);
-const BUILD = 'a3f9161fb2c8', NO_UPDATE = false;
+const BUILD = '59ca6e2a294a', NO_UPDATE = false;
 // Never run inside someone else's frame.
 if (window.top !== window.self){
   const box = document.createElement('div'); box.className = 'framed';
@@ -528,9 +524,9 @@ function allRows(withSum){
     .map(g => '<section aria-labelledby="g-' + g[0] + '"><h2 class="grp" id="g-' + g[0] + '"' + (g[2] ? ' lang="' + g[2] + '"' : '') + '>' + esc(g[1]) + '</h2>' + lessonRows(withSum, g[3]) + '</section>').join('');
 }
 function aboutHtml(){
-  return '<section class="section" aria-label="About this book"><p class="hquote" lang="gu">' + F.quote.map(esc).join('<br>') + '</p><p class="dedic" lang="gu">' + F.dedication.map(esc).join('<br>') + '</p>'
+  return '<section class="section" aria-label="From the book"><p class="hquote" lang="gu">' + F.quote.map(esc).join('<br>') + '</p><p class="dedic" lang="gu">' + F.dedication.map(esc).join('<br>') + '</p>'
     + '<details class="card about"><summary lang="gu">સેવાનો મહિમા</summary><div class="in" lang="gu">' + F.backCover.map(q => q.lines.map(x => '<blockquote>' + esc(x) + '</blockquote>').join('') + '<p class="by">(' + esc(q.by) + ')</p>').join('') + '</div></details>'
-    + '<details class="card about"><summary>About this book</summary><div class="in" lang="gu"><p>' + esc(F.about) + '</p><dl>' + F.publication.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl></div></details></section>';
+    + '</section>';
 }
 function homeView(){
   const ds = NIRZAR.map(l => l.date).filter(Boolean); let range = '';
