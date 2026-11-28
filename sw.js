@@ -5,7 +5,7 @@ const VERSION = 'v1';
 // Cache names start with hs- so the site can share an origin with other projects.
 const PAGE = 'hs-page-' + VERSION;
 const PRECACHE = ['./', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'cover.jpg', 'version.json'];
-const PICTURES = ["img/p178.jpg", "img/p180.jpg", "img/p182.jpg", "img/p184.jpg", "img/p186.jpg", "img/p188.jpg", "img/p190.jpg", "img/p192.jpg", "img/p194.jpg", "img/p196.jpg", "img/p198.jpg", "img/p199.jpg", "img/p200.jpg", "img/p202.jpg", "img/p204.jpg", "img/p206.jpg", "img/p208.jpg", "img/p210.jpg"];
+const PICTURES = ["img/p178.jpg", "img/p180.jpg", "img/p182.jpg", "img/p184.jpg", "img/p186.jpg", "img/p188.jpg", "img/p190.jpg", "img/p192.jpg", "img/p194.jpg", "img/p196.jpg", "img/p198.jpg", "img/p199.jpg", "img/p200.jpg", "img/p202.jpg", "img/p204.jpg", "img/p206.jpg"];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(PAGE).then(c => c.addAll(PRECACHE).then(() => Promise.all(PICTURES.map(u => c.add(u).catch(() => {}))))).then(() => self.skipWaiting()));
